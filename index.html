@@ -1,1 +1,178 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>وَفْر | WAFR</title>
 
+    <style>
+        :root {
+            --green: #85BB65;
+            --teal: #004D4D;
+            --cream: #F8F5E9;
+            --white: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--cream);
+            color: var(--teal);
+            padding: 25px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+        }
+
+        .logo {
+            font-size: 30px;
+            font-weight: bold;
+            color: var(--teal);
+        }
+
+        .logo span {
+            color: var(--green);
+        }
+
+        .welcome {
+            margin-bottom: 25px;
+        }
+
+        .welcome h1 {
+            font-size: 26px;
+            margin-bottom: 8px;
+        }
+
+        .welcome p {
+            color: #777;
+        }
+
+        .balance {
+            background: var(--teal);
+            color: white;
+            padding: 30px;
+            border-radius: 22px;
+            margin-bottom: 25px;
+        }
+
+        .balance h2 {
+            font-size: 16px;
+            font-weight: normal;
+            margin-bottom: 15px;
+        }
+
+        .balance .amount {
+            font-size: 36px;
+            font-weight: bold;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            border-radius: 18px;
+        }
+
+        .card h3 {
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        .green {
+            color: var(--green);
+        }
+
+        .section {
+            background: white;
+            padding: 22px;
+            border-radius: 18px;
+        }
+
+        .section h2 {
+            margin-bottom: 15px;
+        }
+
+        .tip {
+            background: var(--cream);
+            padding: 18px;
+            border-radius: 14px;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">وَفْر<span>.</span></div>
+        <div>💚</div>
+    </header>
+
+    <div class="welcome">
+        <h1>مرحباً بك في وَفْر 👋</h1>
+        <p>تحكم بأموالك، واصنع مستقبلك.</p>
+    </div>
+
+    <div class="balance">
+        <h2>المبلغ المتبقي من دخلك</h2>
+        <div class="amount">2,850 ر.س</div>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <h3>💵 إجمالي الدخل</h3>
+            <p>4,500 ر.س</p>
+        </div>
+
+        <div class="card">
+            <h3>🛍️ المصروفات</h3>
+            <p>1,200 ر.س</p>
+        </div>
+
+        <div class="card">
+            <h3>🎯 المدخرات</h3>
+            <p class="green">450 ر.س</p>
+        </div>
+
+        <div class="card">
+            <h3>📊 نسبة الادخار</h3>
+            <p class="green">10%</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>💡 نصيحة وَفْر</h2>
+        <div class="tip">
+            الادخار يبدأ بخطوة صغيرة!
+            حاول تخصيص جزء من دخلك للادخار قبل البدء بالصرف.
+        </div>
+    </div>
+
+</body>
+</html>
