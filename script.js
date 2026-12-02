@@ -263,6 +263,8 @@ function updateDashboard() {
 }
 
 // تحديث سجل العمليات
+
+// تحديث سجل العمليات
 function updateTransactions() {
     const section = document.querySelectorAll(".section")[1];
 
@@ -273,9 +275,8 @@ function updateTransactions() {
 
     const list = document.getElementById("transactionList");
 
-    data.transactions.slice(0, 8).forEach(transaction => {
+    data.transactions.slice(0, 8).forEach((transaction, index) => {
         const item = document.createElement("div");
-
         item.className = "transaction";
 
         const icon = transaction.type === "income" ? "💰" : "🛍️";
@@ -307,7 +308,36 @@ function updateTransactions() {
         amount.style.color =
             transaction.type === "income" ? "#36834A" : "#B45B50";
 
-        item.append(info, amount);
+        const deleteButton = document.createElement("button");
+        deleteButton.textContent = "حذف";
+        deleteButton.style.cssText = `
+            background: #f8e5e3;
+            color: #B45B50;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 12px;
+            cursor: pointer;
+            margin-right: 10px;
+        `;
+
+        deleteButton.onclick = () => {
+            const confirmed = confirm("هل تريدين حذف هذه العملية؟");
+
+            if (!confirmed) return;
+
+            if (transaction.type === "income") {
+                data.income -= transaction.amount;
+            } else {
+                data.expenses -= transaction.amount;
+            }
+
+            data.transactions.splice(index, 1);
+
+            saveData();
+            updateDashboard();
+        };
+
+        item.append(info, amount, deleteButton);
         list.appendChild(item);
     });
 }
